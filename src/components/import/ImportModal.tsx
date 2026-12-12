@@ -160,8 +160,8 @@ export function ImportModal({ open, onClose, config, userId, onImported }: Impor
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && handleClose()}>
-      <DialogContent className="sm:max-w-4xl max-h-[90vh] flex flex-col border-border">
-        <DialogHeader>
+      <DialogContent className="w-[calc(100vw-1rem)] sm:max-w-4xl max-h-[85dvh] overflow-hidden flex flex-col border-border">
+        <DialogHeader className="shrink-0">
           <DialogTitle className="flex items-center gap-2">
             <FileSpreadsheet className="size-5 text-[#4f8ef7]" />
             Import Data — {config.moduleLabel}
@@ -254,7 +254,7 @@ export function ImportModal({ open, onClose, config, userId, onImported }: Impor
         )}
 
         {step === 'preview' && (
-          <div className="flex-1 space-y-3 min-h-0 flex flex-col">
+          <div className="flex-1 space-y-3 min-h-0 overflow-hidden flex flex-col">
             {isBusy ? (
               <div className="flex flex-col items-center justify-center py-16 gap-3">
                 <Loader2 className="size-8 animate-spin text-[#4f8ef7]" />
@@ -263,13 +263,13 @@ export function ImportModal({ open, onClose, config, userId, onImported }: Impor
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
                   <StatCard label="Total data" value={summary.total} />
                   <StatCard label="Data valid" value={summary.valid} tone="emerald" />
                   <StatCard label="Duplikat" value={summary.duplicate} tone="amber" />
                   <StatCard label="Error" value={summary.error} tone="red" />
                 </div>
-                <ScrollArea className="flex-1 rounded-lg border border-border">
+                <ScrollArea className="flex-1 min-h-0 w-full rounded-lg border border-border overflow-hidden">
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -309,7 +309,7 @@ export function ImportModal({ open, onClose, config, userId, onImported }: Impor
                   </Table>
                 </ScrollArea>
                 {summary.error > 0 && (
-                  <div className="flex items-center justify-between text-xs bg-red-500/10 rounded-md p-2">
+                  <div className="shrink-0 flex items-center justify-between text-xs bg-red-500/10 rounded-md p-2">
                     <span className="text-red-400">{summary.error} baris error tidak akan diimport.</span>
                     <Button variant="outline" size="sm" onClick={handleDownloadErrorReport} className="h-7 text-[10px] gap-1.5">
                       <Download className="size-3" /> Download Error Report
@@ -350,7 +350,7 @@ export function ImportModal({ open, onClose, config, userId, onImported }: Impor
           </div>
         )}
 
-        <DialogFooter className="gap-2">
+        <DialogFooter className="shrink-0 gap-2 border-t border-border bg-background pt-3 mt-2">
           <Button variant="ghost" onClick={handleClose}>
             <X className="size-4 mr-1" /> {step === 'result' ? 'Tutup' : 'Batal'}
           </Button>
