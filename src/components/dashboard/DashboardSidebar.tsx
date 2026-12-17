@@ -210,6 +210,7 @@ export function DashboardSidebar({
     uimu: false,
     oppe: false,
     customInd: false,
+    imut: false,
     analytics: false,
   });
   const toggleGroup = (key: string) =>
@@ -230,6 +231,7 @@ export function DashboardSidebar({
     else if (activeTab.startsWith('uimu-')) group = 'uimu';
     else if (activeTab.startsWith('oppe-')) group = 'oppe';
     else if (activeTab.startsWith('custom-ind-')) group = 'customInd';
+    else if (activeTab.startsWith('imut-')) group = 'imut';
     else if (['tren', 'kepatuhan', 'ringkasan', 'export-templates', 'ai-insights', 'activity-heatmap', 'data-quality', 'compliance-timeline'].includes(activeTab)) group = 'analytics';
     if (group) setOpenGroups((prev) => (prev[group as string] ? prev : { ...prev, [group as string]: true }));
   }, [activeTab]);
@@ -1320,6 +1322,75 @@ export function DashboardSidebar({
                   <motion.div
                     layoutId="sidebar-custom-ind-active"
                     className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-teal-500"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  />
+                )}
+                <span className="relative flex size-7 shrink-0 items-center justify-center rounded-md bg-muted/50">
+                  <item.icon className="size-3.5 text-muted-foreground" />
+                </span>
+                {!miniMode && (
+                  <span className="text-xs font-medium relative">{item.label}</span>
+                )}
+              </button>
+            </TooltipTrigger>
+            {miniMode && <TooltipContent side="right">{item.label}</TooltipContent>}
+          </Tooltip>
+        ))}
+        </CollapsibleContent>
+      </div>
+      </Collapsible>
+
+      <Separator className="bg-border" />
+
+      {/* ── Indikator Mutu Unit (IMUT Unit) section ───────────── */}
+      <Collapsible open={miniMode ? true : openGroups.imut} onOpenChange={() => !miniMode && toggleGroup('imut')}>
+      <div className={miniMode ? 'px-1 py-1' : 'px-2 py-2'}>
+        {!miniMode && (
+          <CollapsibleTrigger asChild>
+            <button className="flex w-full items-center gap-1.5 px-2 py-1.5 text-left hover:bg-muted/20 rounded-md transition-colors group/section">
+              <ChevronRight
+                className={`size-3 text-muted-foreground/50 transition-transform duration-200 ${
+                  openGroups.imut ? 'rotate-90' : ''
+                }`}
+              />
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60 flex-1">
+                Indikator Mutu Unit · IMUT
+              </span>
+              <span className="text-[9px] text-muted-foreground/40 font-medium">10</span>
+            </button>
+          </CollapsibleTrigger>
+        )}
+        <CollapsibleContent>
+        {[
+          { id: 'imut-dashboard', icon: LayoutDashboard, label: 'Dashboard IMUT Unit' },
+          { id: 'imut-master', icon: Database, label: 'Master Indikator Mutu Unit' },
+          { id: 'imut-input', icon: ClipboardList, label: 'Input Data Indikator' },
+          { id: 'imut-monthly', icon: TrendingUp, label: 'Monitoring Capaian Bulanan' },
+          { id: 'imut-yearly', icon: BarChart3, label: 'Monitoring Capaian Tahunan' },
+          { id: 'imut-analysis', icon: ClipboardCheck, label: 'Analisis dan Evaluasi' },
+          { id: 'imut-rtl', icon: ListChecks, label: 'Rencana Tindak Lanjut (RTL)' },
+          { id: 'imut-report', icon: FileText, label: 'Laporan Indikator Mutu Unit' },
+          { id: 'imut-units', icon: Building2, label: 'Master Unit Kerja' },
+          { id: 'imut-audit', icon: History, label: 'Riwayat dan Audit Trail' },
+        ].map((item) => (
+          <Tooltip key={item.id}>
+            <TooltipTrigger asChild>
+              <button
+                onClick={() => handleTabChange(item.id)}
+                className={`
+                  group relative flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-all duration-200
+                  ${
+                    activeTab === item.id
+                      ? 'bg-emerald-500/10 text-emerald-500'
+                      : 'text-foreground/60 hover:bg-muted/30 hover:text-foreground/80'
+                  }
+                  ${miniMode ? 'justify-center' : ''}
+                `}
+              >
+                {activeTab === item.id && (
+                  <motion.div
+                    layoutId="sidebar-imut-active"
+                    className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-emerald-500"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}

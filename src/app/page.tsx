@@ -33,6 +33,7 @@ import { RiskModule } from '@/components/dashboard/risk/RiskModule';
 import { BudayaModule } from '@/components/dashboard/budaya/BudayaModule';
 import { UimuModule } from '@/components/dashboard/uimu/UimuModule';
 import { CustomIndicatorModule } from '@/components/dashboard/custom-indicators/CustomIndicatorModule';
+import { ImutUnitModule } from '@/components/dashboard/imut-unit/ImutUnitModule';
 import { UnitIndicatorModule } from '@/components/dashboard/custom-indicators/UnitIndicatorModule';
 import { KepuasanModule } from '@/components/dashboard/kepuasan/KepuasanModule';
 import { PriorityIndicatorModule } from '@/components/dashboard/custom-indicators/PriorityIndicatorModule';
@@ -261,7 +262,7 @@ function Dashboard() {
   useEffect(() => {
     let cancelled = false;
     async function loadEntries() {
-      if (!activeTab || activeTab === 'tren' || activeTab === 'kepatuhan' || activeTab === 'overview' || activeTab === 'ringkasan' || activeTab === 'ai-insights' || activeTab === 'activity-heatmap' || activeTab === 'data-quality' || activeTab === 'compliance-timeline' || activeTab === 'export-templates' || activeTab.startsWith('ikp-') || activeTab.startsWith('risk-') || activeTab.startsWith('budaya-') || activeTab.startsWith('kepuasan-') || activeTab.startsWith('uimu-') || activeTab.startsWith('custom-ind-') || activeTab.startsWith('unit-ind-') || activeTab.startsWith('priority-ind-') || activeTab.startsWith('oppe-')) {
+      if (!activeTab || activeTab === 'tren' || activeTab === 'kepatuhan' || activeTab === 'overview' || activeTab === 'ringkasan' || activeTab === 'ai-insights' || activeTab === 'activity-heatmap' || activeTab === 'data-quality' || activeTab === 'compliance-timeline' || activeTab === 'export-templates' || activeTab.startsWith('ikp-') || activeTab.startsWith('risk-') || activeTab.startsWith('budaya-') || activeTab.startsWith('kepuasan-') || activeTab.startsWith('uimu-') || activeTab.startsWith('custom-ind-') || activeTab.startsWith('unit-ind-') || activeTab.startsWith('priority-ind-') || activeTab.startsWith('oppe-') || activeTab.startsWith('imut-')) {
         setIsLoading(false);
         return;
       }
@@ -372,7 +373,7 @@ function Dashboard() {
       }
     }
     // Override with current tab's filtered entries for accuracy
-    if (activeTab !== 'tren' && activeTab !== 'kepatuhan' && activeTab !== 'overview' && activeTab !== 'ringkasan' && activeTab !== 'ai-insights' && activeTab !== 'activity-heatmap' && activeTab !== 'data-quality' && activeTab !== 'compliance-timeline' && activeTab !== 'export-templates' && !activeTab.startsWith('ikp-') && !activeTab.startsWith('risk-') && !activeTab.startsWith('uimu-') && !activeTab.startsWith('custom-ind-') && !activeTab.startsWith('unit-ind-') && !activeTab.startsWith('priority-ind-') && !activeTab.startsWith('oppe-')) {
+    if (activeTab !== 'tren' && activeTab !== 'kepatuhan' && activeTab !== 'overview' && activeTab !== 'ringkasan' && activeTab !== 'ai-insights' && activeTab !== 'activity-heatmap' && activeTab !== 'data-quality' && activeTab !== 'compliance-timeline' && activeTab !== 'export-templates' && !activeTab.startsWith('ikp-') && !activeTab.startsWith('risk-') && !activeTab.startsWith('uimu-') && !activeTab.startsWith('custom-ind-') && !activeTab.startsWith('unit-ind-') && !activeTab.startsWith('priority-ind-') && !activeTab.startsWith('oppe-') && !activeTab.startsWith('imut-')) {
       counts[activeTab] = entries.length;
     }
     return counts;
@@ -698,7 +699,7 @@ function Dashboard() {
   useKeyboardShortcuts({
     shortcuts: getDashboardShortcuts({
       onAddNew: () => {
-        if (activeTab !== 'overview' && activeTab !== 'tren' && activeTab !== 'kepatuhan' && activeTab !== 'ringkasan' && activeTab !== 'ai-insights' && !activeTab.startsWith('ikp-') && !activeTab.startsWith('risk-') && !activeTab.startsWith('budaya-') && !activeTab.startsWith('kepuasan-') && !activeTab.startsWith('uimu-') && !activeTab.startsWith('custom-ind-') && !activeTab.startsWith('unit-ind-') && !activeTab.startsWith('priority-ind-') && !activeTab.startsWith('oppe-') && !accessBlocked) {
+        if (activeTab !== 'overview' && activeTab !== 'tren' && activeTab !== 'kepatuhan' && activeTab !== 'ringkasan' && activeTab !== 'ai-insights' && !activeTab.startsWith('ikp-') && !activeTab.startsWith('risk-') && !activeTab.startsWith('budaya-') && !activeTab.startsWith('kepuasan-') && !activeTab.startsWith('uimu-') && !activeTab.startsWith('custom-ind-') && !activeTab.startsWith('unit-ind-') && !activeTab.startsWith('priority-ind-') && !activeTab.startsWith('oppe-') && !activeTab.startsWith('imut-') && !accessBlocked) {
           const entry = createDefaultEntry(activeTab as IndicatorType, activeUnit, user?.uid || '');
           handleAddEntry(entry).catch(() => {});
         }
@@ -870,6 +871,17 @@ function Dashboard() {
           activeUnit={activeUnit}
           isManager={isCustomIndicatorManager}
           isManagement={isCustomIndicatorManagement}
+          onNavigate={(tab) => setActiveTab(tab)}
+        />
+      );
+    }
+    if (activeTab.startsWith('imut-')) {
+      return (
+        <ImutUnitModule
+          activeTab={activeTab}
+          userId={user?.uid || ''}
+          userName={user?.displayName || user?.email || 'Pengguna'}
+          role={role}
           onNavigate={(tab) => setActiveTab(tab)}
         />
       );
@@ -1120,7 +1132,7 @@ function Dashboard() {
         {/* Quick Actions Widget */}
         <QuickActionsWidget
           onAddEntry={() => {
-            if (activeTab !== 'overview' && activeTab !== 'tren' && activeTab !== 'kepatuhan' && activeTab !== 'ringkasan' && activeTab !== 'ai-insights' && activeTab !== 'activity-heatmap' && activeTab !== 'data-quality' && activeTab !== 'compliance-timeline' && !activeTab.startsWith('ikp-') && !activeTab.startsWith('risk-') && !activeTab.startsWith('budaya-') && !activeTab.startsWith('kepuasan-') && !activeTab.startsWith('uimu-') && !activeTab.startsWith('custom-ind-') && !activeTab.startsWith('unit-ind-') && !activeTab.startsWith('priority-ind-') && !activeTab.startsWith('oppe-') && !accessBlocked) {
+            if (activeTab !== 'overview' && activeTab !== 'tren' && activeTab !== 'kepatuhan' && activeTab !== 'ringkasan' && activeTab !== 'ai-insights' && activeTab !== 'activity-heatmap' && activeTab !== 'data-quality' && activeTab !== 'compliance-timeline' && !activeTab.startsWith('ikp-') && !activeTab.startsWith('risk-') && !activeTab.startsWith('budaya-') && !activeTab.startsWith('kepuasan-') && !activeTab.startsWith('uimu-') && !activeTab.startsWith('custom-ind-') && !activeTab.startsWith('unit-ind-') && !activeTab.startsWith('priority-ind-') && !activeTab.startsWith('oppe-') && !activeTab.startsWith('imut-') && !accessBlocked) {
               const entry = createDefaultEntry(activeTab as IndicatorType, activeUnit, user?.uid || '');
               handleAddEntry(entry).catch(() => {});
             }

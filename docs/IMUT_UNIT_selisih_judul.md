@@ -1,0 +1,75 @@
+# Selisih judul indikator: daftar di prompt vs Excel
+Prompt: 97, Excel: 97. Kode hilang di Excel: []; kode hanya di Excel: []
+
+- KEU-01
+  - Prompt: Cost of Recovery Rate (Keuangan Rumah Sakit).
+  - Excel (dipakai): Cost of Recovery Rate
+- KEU-02
+  - Prompt: Respon time: ranap (Kasir).
+  - Excel (dipakai): respon time: ranap
+- KEU-03
+  - Prompt: Pembayaran utang < 45 hari setelah tukar faktur (AP).
+  - Excel (dipakai): Pembayaran utang < 45 hari setelah tukar faktur
+- KEU-04
+  - Prompt: Ketepatan Pembayaran Jasa Dokter/Jasa Medis (Keuangan).
+  - Excel (dipakai): Ketepatan Pembayaran Jasa Dokter (Jasa Medis)
+- KEU-05
+  - Prompt: Ketepatan waktu Laporan Keuangan (Akuntansi).
+  - Excel (dipakai): Ketepatan waktu Laporan Keuangan
+- KEU-06
+  - Prompt: Ketepatan waktu pembayaran pajak (Pajak).
+  - Excel (dipakai): Ketepatan waktu pembayaran pajak
+- KEU-07
+  - Prompt: Ketepatan spesifikasi barang dan jasa (Pengadaan).
+  - Excel (dipakai): Ketepatan spesifikasi barang & jasa
+- YM-05
+  - Prompt: Ketepatan jam praktik.
+  - Excel (dipakai): Ketepatan jam praktek
+- YM-15
+  - Prompt: Kepatuhan penginputan sign-in sebelum anestesi di Khanza.
+  - Excel (dipakai): Kepatuhan penginputan sign-in sebelum anastesi di khanza
+- YM-16
+  - Prompt: Kepatuhan penginputan time-out sebelum tindakan insisi di Khanza.
+  - Excel (dipakai): Kepatuhan penginputan time out sebelum tindakan insisi di khanza
+- YM-17
+  - Prompt: Kepatuhan penginputan sign-out sebelum menutup luka di Khanza.
+  - Excel (dipakai): Kepatuhan penginputan sign out sebelum menutup luka di khanza
+- PM-02
+  - Prompt: Persentase sisa makanan pasien yang tidak dimakan pasien.
+  - Excel (dipakai): Persentase sisa makanan pasien yang tidak di makan pasien
+- PM-06
+  - Prompt: Waktu tunggu laporan hasil kritis pemeriksaan radiologi < 1 jam.
+  - Excel (dipakai): Waktu tunggu laporan hasil kritis pemeriksaan radiologi < 1jam
+- PD-08
+  - Prompt: Pengisian tingkat kepuasan internal pelanggan minimal 10 pelanggan/hari.
+  - Excel (dipakai): Pengisisan tingkat kepuasan internal pelanggan minimal 10 pelanggan/hari
+- PD-09
+  - Prompt: Kecepatan respons komplain pelanggan < 1x24 jam.
+  - Excel (dipakai): Kecepatan respon komplain pelanggan < 1 x 24 jam
+- PD-12
+  - Prompt: Waktu tanggap perbaikan SIMRS < 30 menit (jam kerja).
+  - Excel (dipakai): Waktu tanggap perbaikan SIMRS < 30 menit (jam kerja)
+- SU-14
+  - Prompt: Kejadian kendaraan tidak dapat digunakan (rusak).
+  - Excel (dipakai): Kejadian kendaraan tidak dapat digunakan (rusak)
+- SU-18
+  - Prompt: Baku mutu air limbah parameter limbah cair memenuhi baku mutu (IPAL).
+  - Excel (dipakai): Baku mutu air limbah parameter limbah cair memenuhi baku mutu (IPAL)
+- SU-20
+  - Prompt: Ketepatan waktu pelaporan insiden (KAK dan PAK) < 2x24 jam.
+  - Excel (dipakai): Ketepatan waktu pelaporan insiden (KAK dan PAK) < 2 x 24 Jam sesuai dengan ketentuan
+- KP-02
+  - Prompt: Angka kegagalan pemasangan Infus < 2 kali (Poliklinik).
+  - Excel (dipakai): Angka kegagalan pemasangan Infus < 2 kali
+- KP-03
+  - Prompt: Angka kegagalan pemasangan Infus < 2 kali (IGD).
+  - Excel (dipakai): Angka kegagalan pemasangan Infus < 2 kali
+- KP-16
+  - Prompt: Kejadian Plebitis di Ruang Perawatan (ICU).
+  - Excel (dipakai): Kejadian Plebitis di Ruang Perawatan
+- KP-17
+  - Prompt: Kesalahan Pemberian Obat (ICU).
+  - Excel (dipakai): Kesalahan Pemberian Obat
+- KP-18
+  - Prompt: Kesalahan Pemberian Transfusi (ICU).
+  - Excel (dipakai): Kesalahan Pemberian Transfusi
